@@ -1,0 +1,35 @@
+name: Build Executable
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: # Позволяет запускать сборку вручную кнопкой на сайте
+
+jobs:
+  build:
+    # Выберите ОС: windows-latest (для .exe), ubuntu-latest (для Linux) или macos-latest
+    runs-on: windows-latest
+
+    steps:
+      - name: Скачивание кода из репозитория
+        uses: actions/checkout@v4
+
+      - name: Установка Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Установка зависимостей
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Сборка через PyInstaller (.spec)
+        run: |
+          pyinstaller --clean LogicTest.spec
+
+      - name: Загрузка готового файла в артефакты сборки
+        uses: actions/upload-artifact@v4
+        with:
+          name: compiled-app
+          path: dist/

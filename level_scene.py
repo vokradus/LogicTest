@@ -1,0 +1,74 @@
+import gc
+import button
+import scene
+import sprite
+import table
+import screeninfo
+import pygame
+
+def func_null():
+    return 0
+
+
+class LevelScene:
+    scene = None
+    level_time = 0
+    current_time = 0
+    font = None
+    slots = ()
+    timers_level = []
+    timers_test = []
+    cur_timer_level = 0
+    cur_timer_test = 0
+
+    def __init__(self, picture, table_top, rows, cols, func, answers, level_time, font):
+        self.scene = scene.Scene([sprite.Sprite(0, 0, picture)], [button.Button(sprite.Sprite(0, screeninfo.get_monitors()[0].height - 200, "Проверить.png"), (0, screeninfo.get_monitors()[0].height - 200), (0 + 200, screeninfo.get_monitors()[0].height - 100), func, True)], [table.Table(screeninfo.get_monitors()[0].width - cols * 50 - 200, 200, table_top, rows, cols, answers, font)], (255, 255, 255))
+        self.level_time = level_time
+        self.font = font
+        self.timers_level = [sprite.Sprite(screeninfo.get_monitors()[0].width - 400, screeninfo.get_monitors()[0].height - 400, "time80.png"), sprite.Sprite(screeninfo.get_monitors()[0].width - 400, screeninfo.get_monitors()[0].height - 400, "time60.png"), sprite.Sprite(screeninfo.get_monitors()[0].width - 400, screeninfo.get_monitors()[0].height - 400, "time40.png"), sprite.Sprite(screeninfo.get_monitors()[0].width - 400, screeninfo.get_monitors()[0].height - 400, "time20.png"), sprite.Sprite(screeninfo.get_monitors()[0].width - 400, screeninfo.get_monitors()[0].height - 400, "time0.png"), sprite.Sprite(screeninfo.get_monitors()[0].width - 400, screeninfo.get_monitors()[0].height - 400, "time_end.png")]
+        self.timers_test = [sprite.Sprite(screeninfo.get_monitors()[0].width - 200, screeninfo.get_monitors()[0].height - 400, "time80.png"), sprite.Sprite(screeninfo.get_monitors()[0].width - 200, screeninfo.get_monitors()[0].height - 400, "time60.png"), sprite.Sprite(screeninfo.get_monitors()[0].width - 200, screeninfo.get_monitors()[0].height - 400, "time40.png"), sprite.Sprite(screeninfo.get_monitors()[0].width - 200, screeninfo.get_monitors()[0].height - 400, "time20.png"), sprite.Sprite(screeninfo.get_monitors()[0].width - 200, screeninfo.get_monitors()[0].height - 400, "time0.png"), sprite.Sprite(screeninfo.get_monitors()[0].width - 200, screeninfo.get_monitors()[0].height - 400, "time_end.png")]
+
+    def draw(self, display, test_time, max_test_time):
+        self.scene.draw(display)
+        if self.level_time > 0:
+            self.current_time += 1
+            if self.current_time > self.level_time * 30:
+                self.current_time = 0
+                self.scene.buttons[0].func()
+            if (self.level_time * 30 - self.current_time) / self.level_time / 30 > 0.8:
+                self.cur_timer_level = 0
+            elif (self.level_time * 30 - self.current_time) / self.level_time / 30 > 0.6:
+                self.cur_timer_level = 1
+            elif (self.level_time * 30 - self.current_time) / self.level_time / 30 > 0.4:
+                self.cur_timer_level = 2
+            elif (self.level_time * 30 - self.current_time) / self.level_time / 30 > 0.2:
+                self.cur_timer_level = 3
+            elif (self.level_time * 30 - self.current_time) / self.level_time / 30 > 0:
+                self.cur_timer_level = 4
+            else:
+                self.cur_timer_level = 5
+            self.timers_level[self.cur_timer_level].draw(display)
+        if max_test_time > 0:
+            if test_time / max_test_time / 30 > 0.8:
+                self.cur_timer_test = 0
+            elif test_time / max_test_time / 30 > 0.6:
+                self.cur_timer_test = 1
+            elif test_time / max_test_time / 30 > 0.4:
+                self.cur_timer_test = 2
+            elif test_time / max_test_time / 30 > 0.2:
+                self.cur_timer_test = 3
+            elif test_time / max_test_time / 30 > 0:
+                self.cur_timer_test = 4
+            else:
+                self.cur_timer_test = 5
+            self.timers_test[self.cur_timer_test].draw(display)
+    def __del__(self):
+        del self.scene
+        del self.cur_timer_level
+        del self.cur_timer_test
+        self.timers_level.clear()
+        del self.timers_level
+        self.timers_test.clear()
+        del self.timers_test
+        del self.font
+        gc.collect()
