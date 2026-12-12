@@ -61,7 +61,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='LogicTest_win7',
+    name='LogicTest',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
