@@ -14,6 +14,7 @@ class Button:
     func = None
     pushed = False
     is_clickable = False
+    scale_factor = 1
 
     slots = ()
 
@@ -23,6 +24,7 @@ class Button:
         self.right_up = right_up
         self.left_bottom = left_bottom
         self.is_clickable = is_clickable
+        self.scale_factor = 1
 
     def check(self):
         if self.left_bottom[0] <= pygame.mouse.get_pos()[0] <= self.right_up[0] and self.left_bottom[1] <= \
@@ -37,6 +39,11 @@ class Button:
 
     def draw(self, display):
         self.sprite.draw(display)
+
+    def scale(self, scale_factor):
+        self.sprite.scale(scale_factor)
+        self.right_up = (self.sprite.x + (self.right_up[0] - self.sprite.x) / self.scale_factor * scale_factor, self.sprite.y + (self.right_up[1] - self.sprite.y) / self.scale_factor * scale_factor)
+        self.scale_factor = scale_factor
 
     def __del__(self):
         del self.sprite

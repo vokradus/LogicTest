@@ -28,6 +28,23 @@ class TextField:
         self.field.check()
         self.field.check_unpressed()
 
+    def scale(self, scale_factor):
+        self.field.scale(scale_factor)
+        self.zero_sprite.scale(scale_factor)
+        self.one_sprite.scale(scale_factor)
+
+    def move_to(self, x, y):
+        self.zero_sprite.x = x + 10
+        self.zero_sprite.y = y + 10
+        self.one_sprite.x = x + 10
+        self.one_sprite.y = y + 10
+        delta_x = x + 10 - self.zero_sprite.x
+        delta_y = y + 10 - self.zero_sprite.y
+        self.field.sprite.x = x
+        self.field.sprite.y = y
+        self.field.left_bottom = (x, y)
+        self.field.right_up = (self.field.right_up[0] + delta_x, self.field.right_up[1] + delta_y)
+
     def __del__(self):
         del self.field
         del self.zero_sprite

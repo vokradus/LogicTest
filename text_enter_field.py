@@ -13,6 +13,7 @@ class TextEnterField:
     font = None
     x = 0
     y = 0
+    scale_factor = 1
 
     def __init__(self, x, y, font):
         self.x = x
@@ -20,6 +21,7 @@ class TextEnterField:
         self.field = button.Button(sprite.Sprite(x, y, "field.png"), (x, y), (x + 500, y + 100), self.activate, True)
         self.font = font
         self.text_img = font.render(self.text, True, (0, 0, 0))
+        self.scale_factor = 1
 
     def activate(self):
         self.active = not self.active
@@ -49,5 +51,12 @@ class TextEnterField:
                     self.text = self.text[:-1]
         if self.text != self.prev_text:
             self.text_img = self.font.render(self.text, True, (0, 0, 0))
+            pygame.transform.scale_by(self.text_img, self.scale_factor)
         if self.text != "":
             display.blit(self.text_img, (self.x + 50, self.y + 35))
+
+    def scale(self, scale_factor):
+        self.field.scale(scale_factor / self.scale_factor)
+        pygame.transform.scale_by(self.text_img, scale_factor / self.scale_factor)
+        self.scale_factor = scale_factor
+

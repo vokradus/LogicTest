@@ -12,6 +12,7 @@ class Table:
     matrix = None
     x, y = 0, 0
     answers = []
+    scale_factor = 1
 
     slots = ()
 
@@ -42,6 +43,7 @@ class Table:
                         self.matrix[now][2].field.func = func_null
                         now += 1
         self.answers = answers
+        self.scale_factor = 1
 
     def draw(self, display):
         self.table_top.draw(display)
@@ -57,6 +59,19 @@ class Table:
                     correct = False
                 if self.matrix[i][j].field.func != func_null: self.matrix[i][j].current_value = False
         return correct
+
+    def scale(self, scale_factor):
+        self.table_top.scale(scale_factor)
+        i = 0
+        for row in self.matrix:
+            j = 0
+            for el in row:
+                el.scale(scale_factor)
+                el.move_to(self.x + j * 52 / self.scale_factor * scale_factor, self.y + 52 + i * 52 / self.scale_factor * scale_factor)
+                j += 1
+            i += 1
+        self.scale_factor = scale_factor
+
 
     def __del__(self):
         self.matrix.clear()

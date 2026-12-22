@@ -1,9 +1,11 @@
 import sprite
+import pygame
 
 class TableTop:
     cols = []
     func_sprite = None
     x, y = 0, 0
+    scale_factor = 1
     def __init__(self, x, y, inp_cnt, cols_cnt, func, font):
         self.x = x
         self.y = y
@@ -22,8 +24,18 @@ class TableTop:
                 self.cols.append(sprite.Sprite(x + 52 * 3 + i * 52, y, "unnamed_col.png"))
             self.cols.append(sprite.Sprite(x + (cols_cnt - 1) * 52, y, "f_col.png"))
         self.func_sprite = font.render("f=" + func, True, (0, 0, 0))
+        self.scale_factor = 1
 
     def draw(self, screen):
         for col in self.cols:
             col.draw(screen)
         screen.blit(self.func_sprite, (self.x, self.y - 52))
+
+    def scale(self, scale_factor):
+        i = 0
+        for col in self.cols:
+            col.scale(scale_factor)
+            col.x = self.x + i * 52 * scale_factor
+            i += 1
+        pygame.transform.scale_by(self.func_sprite, scale_factor / self.scale_factor)
+        self.scale_factor = scale_factor

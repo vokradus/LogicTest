@@ -4,7 +4,6 @@ import scene
 import sprite
 import table
 import screeninfo
-import pygame
 
 def func_null():
     return 0
@@ -20,13 +19,15 @@ class LevelScene:
     timers_test = []
     cur_timer_level = 0
     cur_timer_test = 0
+    scale_factor = 1
 
-    def __init__(self, picture, table_top, rows, cols, func, answers, level_time, font):
-        self.scene = scene.Scene([sprite.Sprite(0, 0, picture)], [button.Button(sprite.Sprite(0, screeninfo.get_monitors()[0].height - 200, "Проверить.png"), (0, screeninfo.get_monitors()[0].height - 200), (0 + 200, screeninfo.get_monitors()[0].height - 100), func, True)], [table.Table(screeninfo.get_monitors()[0].width - cols * 50 - 200, 200, table_top, rows, cols, answers, font)], (255, 255, 255))
+    def __init__(self, picture, table_top, rows, cols, func, answers, level_time, font, scale_factor):
+        self.scene = scene.Scene([sprite.Sprite(0, 0, picture)], [button.Button(sprite.Sprite(0, screeninfo.get_monitors()[0].height - 200, "Проверить.png"), (0, screeninfo.get_monitors()[0].height - 200), (0 + 200, screeninfo.get_monitors()[0].height - 100), func, True)], [table.Table(screeninfo.get_monitors()[0].width - cols * 50 - 200, 200, table_top, rows, cols, answers, font)], (255, 255, 255), scale_factor)
         self.level_time = level_time
         self.font = font
         self.timers_level = [sprite.Sprite(screeninfo.get_monitors()[0].width - 400, screeninfo.get_monitors()[0].height - 400, "time80.png"), sprite.Sprite(screeninfo.get_monitors()[0].width - 400, screeninfo.get_monitors()[0].height - 400, "time60.png"), sprite.Sprite(screeninfo.get_monitors()[0].width - 400, screeninfo.get_monitors()[0].height - 400, "time40.png"), sprite.Sprite(screeninfo.get_monitors()[0].width - 400, screeninfo.get_monitors()[0].height - 400, "time20.png"), sprite.Sprite(screeninfo.get_monitors()[0].width - 400, screeninfo.get_monitors()[0].height - 400, "time0.png"), sprite.Sprite(screeninfo.get_monitors()[0].width - 400, screeninfo.get_monitors()[0].height - 400, "time_end.png")]
         self.timers_test = [sprite.Sprite(screeninfo.get_monitors()[0].width - 200, screeninfo.get_monitors()[0].height - 400, "time80.png"), sprite.Sprite(screeninfo.get_monitors()[0].width - 200, screeninfo.get_monitors()[0].height - 400, "time60.png"), sprite.Sprite(screeninfo.get_monitors()[0].width - 200, screeninfo.get_monitors()[0].height - 400, "time40.png"), sprite.Sprite(screeninfo.get_monitors()[0].width - 200, screeninfo.get_monitors()[0].height - 400, "time20.png"), sprite.Sprite(screeninfo.get_monitors()[0].width - 200, screeninfo.get_monitors()[0].height - 400, "time0.png"), sprite.Sprite(screeninfo.get_monitors()[0].width - 200, screeninfo.get_monitors()[0].height - 400, "time_end.png")]
+        self.scale(scale_factor)
 
     def draw(self, display, test_time, max_test_time):
         self.scene.draw(display)
@@ -62,6 +63,16 @@ class LevelScene:
             else:
                 self.cur_timer_test = 5
             self.timers_test[self.cur_timer_test].draw(display)
+
+    def scale(self, scale_factor):
+        if self.scene.scale_factor != scale_factor:
+            self.scene.scale(scale_factor)
+        for level_timer in self.timers_level:
+            level_timer.scale(scale_factor)
+        for test_timer in self.timers_test:
+            test_timer.scale(scale_factor)
+        self.scale_factor = scale_factor
+
     def __del__(self):
         del self.scene
         del self.cur_timer_level

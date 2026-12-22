@@ -6,6 +6,7 @@ import answers_create
 import pyzipper
 import sys
 import pathlib
+import screeninfo
 
 def open_level(level_path, func, font):
     old_dir = os.getcwd()
@@ -42,5 +43,5 @@ def open_test(test_path, func, go_to_main, font):
         test_name = test_rel_path
     else:
         test_name = test_rel_path[:idx]
-    test1 = test.Test(levels, go_to_main, test_data["test_time"], test_name)
+    test1 = test.Test(levels, go_to_main, test_data["test_time"], test_name, min(screeninfo.get_monitors()[0].width / 1920, screeninfo.get_monitors()[0].height / 1200))
     return test1

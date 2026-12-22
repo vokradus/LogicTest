@@ -13,17 +13,20 @@ class Test:
     max_score = 0
     font = None
     test_name = ""
+    scale_factor = 1
 
     slots = ()
 
-    def __init__(self, levels, go_to_main, test_time, test_name):
+    def __init__(self, levels, go_to_main, test_time, test_name, scale_factor):
         self.levels = levels
         self.font = levels[0][7]
-        self.scene_now = level_scene.LevelScene(levels[0][0], levels[0][1], levels[0][2], levels[0][3], self.next_level, levels[0][5], levels[0][6], self.font)
+        self.scene_now = level_scene.LevelScene(levels[0][0], levels[0][1], levels[0][2], levels[0][3], self.next_level, levels[0][5], levels[0][6], self.font, scale_factor)
         self.go_to_main = go_to_main
         self.test_time = test_time
         self.max_score = len(levels)
         self.test_name = test_name
+        self.scale_factor = scale_factor
+
 
     def draw(self, screen):
         if type(self.scene_now) == level_scene.LevelScene:
@@ -43,7 +46,7 @@ class Test:
         if 0 >= len(self.levels):
             self.scene_now = end_scene.EndScene(self.score, self.max_score, self.go_to_main)
             return
-        self.scene_now =  level_scene.LevelScene(self.levels[0][0], self.levels[0][1], self.levels[0][2], self.levels[0][3], self.next_level, self.levels[0][5], self.levels[0][6], self.font)
+        self.scene_now =  level_scene.LevelScene(self.levels[0][0], self.levels[0][1], self.levels[0][2], self.levels[0][3], self.next_level, self.levels[0][5], self.levels[0][6], self.font, self.scale_factor)
 
     def reset_level(self):
         self.scene_now = self.levels[0]
@@ -65,6 +68,10 @@ class Test:
             self.fullscreen = True
         else:
             self.fullscreen = False
+
+    def scale(self, scale_factor):
+        self.scene_now.scale(scale_factor)
+        self.scale_factor = scale_factor
 
     def __del__(self):
         self.levels.clear()
