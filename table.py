@@ -21,7 +21,7 @@ class Table:
         self.x = x
         self.y = y
         self.matrix = [[text_field.TextField(x + i * 52, y + j * 52 + 52) for i in range(cols)] for j in range(rows)]
-        if math.log2(rows) == 2:
+        if math.floor(math.log2(rows)) == 2:
             now = 0
             for i in [False, True]:
                 for j in [False, True]:
@@ -30,7 +30,7 @@ class Table:
                     self.matrix[now][1].current_value = j
                     self.matrix[now][1].field.func = func_null
                     now += 1
-        if math.log2(rows) == 3:
+        elif math.floor(math.log2(rows)) == 3:
             now = 0
             for i in [False, True]:
                 for j in [False, True]:

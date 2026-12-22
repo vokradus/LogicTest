@@ -36,17 +36,19 @@ class Test:
             self.scene_now.draw(screen)
         if self.current_time >= self.test_time * 30 and self.test_time > 0 and type(self.scene_now) == level_scene.LevelScene:
             self.score += self.scene_now.scene.tables[0].check()
-            self.scene_now = end_scene.EndScene(self.score, self.max_score, self.go_to_main)
+            self.scene_now = end_scene.EndScene(self.score, self.max_score, self.go_to_main, self.scale_factor)
 
     def next_level(self):
+        print()
         self.score += self.scene_now.scene.tables[0].check()
         self.scene_now.current_time = 0
         del self.levels[0]
         gc.collect()
         if 0 >= len(self.levels):
-            self.scene_now = end_scene.EndScene(self.score, self.max_score, self.go_to_main)
+            self.scene_now = end_scene.EndScene(self.score, self.max_score, self.go_to_main, self.scale_factor)
             return
-        self.scene_now =  level_scene.LevelScene(self.levels[0][0], self.levels[0][1], self.levels[0][2], self.levels[0][3], self.next_level, self.levels[0][5], self.levels[0][6], self.font, self.scale_factor)
+        print(self.levels[0][3])
+        self.scene_now = level_scene.LevelScene(self.levels[0][0], self.levels[0][1], self.levels[0][2], self.levels[0][3], self.next_level, self.levels[0][5], self.levels[0][6], self.font, self.scale_factor)
 
     def reset_level(self):
         self.scene_now = self.levels[0]

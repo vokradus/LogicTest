@@ -10,11 +10,13 @@ class TableTop:
         self.x = x
         self.y = y
         if inp_cnt == 2:
+            self.cols = []
             self.cols.append(sprite.Sprite(x, y, "col_A.png"))
             self.cols.append(sprite.Sprite(x + 52, y, "col_B.png"))
             for i in range(cols_cnt - inp_cnt - 1):
                 self.cols.append(sprite.Sprite(x + 52 * 2 + i * 52, y, "unnamed_col.png"))
             self.cols.append(sprite.Sprite(x + (cols_cnt - 1) * 52, y, "f_col.png"))
+            print(1)
         if inp_cnt == 3:
             self.cols = []
             self.cols.append(sprite.Sprite(x, y, "col_A.png"))
@@ -23,8 +25,10 @@ class TableTop:
             for i in range(cols_cnt - inp_cnt - 1):
                 self.cols.append(sprite.Sprite(x + 52 * 3 + i * 52, y, "unnamed_col.png"))
             self.cols.append(sprite.Sprite(x + (cols_cnt - 1) * 52, y, "f_col.png"))
+            print(2)
         self.func_sprite = font.render("f=" + func, True, (0, 0, 0))
         self.scale_factor = 1
+        print(len(self.cols))
 
     def draw(self, screen):
         for col in self.cols:
