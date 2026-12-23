@@ -20,25 +20,28 @@ class EndScene:
 
     slots = ()
 
-    def __init__(self, score, max_score, func, scale_factor):
+    def __init__(self, score, max_score, func, scale_factor, display):
         self.score = score
         self.max_score = max_score
-        self.scene = scene.Scene([sprite.Sprite(0, 0, "тест завершен.png"), sprite.Sprite(500, 400, "ваш счёт.png")], [button.Button(sprite.Sprite(500, 500, "на главную.png"), (500, 500), (500 + 200, 500 + 100), func, True)], [], (34, 177, 76), scale_factor)
+        self.scene = scene.Scene([sprite.Sprite(0, 0, "тест завершен.png", display), sprite.Sprite(500, 400, "ваш счёт.png", display)], [button.Button(sprite.Sprite(500, 500, "на главную.png", display), (500, 500), (500 + 200, 500 + 100), func, True)], [], (34, 177, 76), scale_factor)
         self.font = pygame.font.SysFont('couriernew', 40)
         self.text = self.font.render(str(self.score), True, (0, 0, 0))
         self.text2 = self.font.render(str(self.max_score), True, (0, 0, 0))
         self.scale(scale_factor)
+        self.scene.buttons[0].link_to("center_x")
+        self.scene.sprites[1].link_to("center_x")
 
     def draw(self, display):
         self.scene.draw(display)
-        display.blit(self.text, (680, 420))
-        display.blit(self.text2, (750, 420))
+        display.blit(self.text, (self.scene.sprites[1].x + 174 * self.scale_factor, self.scene.sprites[1].y + 15 * self.scale_factor))
+        display.blit(self.text2, (self.scene.sprites[1].x + 267 * self.scale_factor, self.scene.sprites[1].y + 15 * self.scale_factor))
 
     def scale(self, scale_factor):
         if self.scene.scale_factor != scale_factor:
             self.scene.scale(scale_factor)
         pygame.transform.scale_by(self.text, scale_factor / self.scale_factor)
         pygame.transform.scale_by(self.text2, scale_factor / self.scale_factor)
+        self.scale_factor = scale_factor
 
 
 

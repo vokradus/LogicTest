@@ -15,10 +15,10 @@ class TextEnterField:
     y = 0
     scale_factor = 1
 
-    def __init__(self, x, y, font):
+    def __init__(self, x, y, font, display):
         self.x = x
         self.y = y
-        self.field = button.Button(sprite.Sprite(x, y, "field.png"), (x, y), (x + 500, y + 100), self.activate, True)
+        self.field = button.Button(sprite.Sprite(x, y, "field.png", display), (x, y), (x + 500, y + 100), self.activate, True)
         self.font = font
         self.text_img = font.render(self.text, True, (0, 0, 0))
         self.scale_factor = 1

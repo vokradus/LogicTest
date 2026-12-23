@@ -25,6 +25,7 @@ edu_flag = False
 edu1 = None
 net_client1 = None
 scale_factor = min(screeninfo.get_monitors()[0].width / 1920, screeninfo.get_monitors()[0].height / 1200)
+display = None
 
 def create_net_client():
     global net_client1
@@ -41,9 +42,9 @@ def end_edu():
     global edu_flag
     global edu1
     edu_flag = False
-    edu1 = edu.Edu(["tip1.png", "tip2.png", "tip3.png"], end_edu, scale_factor)
+    edu1 = edu.Edu(["tip1.png", "tip2.png", "tip3.png"], end_edu, scale_factor, display)
 
-edu1 = edu.Edu(["tip1.png", "tip2.png", "tip3.png"], end_edu, scale_factor)
+edu1 = None
 
 def start_edu():
     global edu_flag
@@ -96,12 +97,12 @@ def game_start3():
     global font
     global name_enter
     global name_enter_scene1
-    test1 = file_opener.open_test("test1.tst", func, game_over, font)
+    test1 = file_opener.open_test("test1.tst", func, game_over, font, display)
     cur_test = 0
     if not name_enter:
         name_enter = True
         start = False
-        name_enter_scene1 = name_enter_scene.NameEnterScene(save_to, font, scale_factor)
+        name_enter_scene1 = name_enter_scene.NameEnterScene(save_to, font, scale_factor, display)
     else:
         name_enter = False
 
@@ -111,12 +112,12 @@ def game_start4():
     global test1
     global name_enter
     global name_enter_scene1
-    test1 = file_opener.open_test("test2.tst", func, game_over, font)
+    test1 = file_opener.open_test("test2.tst", func, game_over, font, display)
     cur_test = 1
     if not name_enter:
         name_enter = True
         start = False
-        name_enter_scene1 = name_enter_scene.NameEnterScene(save_to, font, scale_factor)
+        name_enter_scene1 = name_enter_scene.NameEnterScene(save_to, font, scale_factor, display)
     else:
         name_enter = False
 
@@ -126,12 +127,12 @@ def game_start5():
     global test1
     global name_enter
     global name_enter_scene1
-    test1 = file_opener.open_test("test3.tst", func, game_over, font)
+    test1 = file_opener.open_test("test3.tst", func, game_over, font, display)
     cur_test = 2
     if not name_enter:
         name_enter = True
         start = False
-        name_enter_scene1 = name_enter_scene.NameEnterScene(save_to, font, scale_factor)
+        name_enter_scene1 = name_enter_scene.NameEnterScene(save_to, font, scale_factor, display)
     else:
         name_enter = False
         cur_test = 2
@@ -140,15 +141,21 @@ pygame.init()
 
 font = pygame.font.Font(None, 45)
 
-test1 = file_opener.open_test("test1.tst", func, game_over, font)
+display = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
 
-start_scene = scene.Scene([Sprite(0, 0, "главный экран.png")], [button.Button(sprite.Sprite(screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50 - 150, "тесты 3.png"), (screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50 - 150), (screeninfo.get_monitors()[0].width / 2 + 100, screeninfo.get_monitors()[0].height / 2 + 50 - 150), game_start3, True), button.Button(sprite.Sprite(screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50, "тесты 4.png"), (screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50), (screeninfo.get_monitors()[0].width / 2 + 100, screeninfo.get_monitors()[0].height / 2 + 50), game_start4, True), button.Button(sprite.Sprite(screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50 + 150, "тесты 5.png"), (screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50 + 150), (screeninfo.get_monitors()[0].width / 2 + 100, screeninfo.get_monitors()[0].height / 2 + 50 + 150), game_start5, True), button.Button(sprite.Sprite(screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50 + 300, "обучение.png"), (screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50 + 300), (screeninfo.get_monitors()[0].width / 2 + 100, screeninfo.get_monitors()[0].height / 2 + 50 + 300), start_edu, True)], [], (34, 177, 76), scale_factor)
+edu1 = edu.Edu(["tip1.png", "tip2.png", "tip3.png"], end_edu, scale_factor, display)
 
-display = pygame.display.set_mode((screeninfo.get_monitors()[0].width, screeninfo.get_monitors()[0].height - 75), pygame.RESIZABLE)
+test1 = file_opener.open_test("test1.tst", func, game_over, font, display)
+
+start_scene = scene.Scene([Sprite(0, 0, "главный экран.png", display)], [button.Button(sprite.Sprite(screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50 - 150, "тесты 3.png", display), (screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50 - 150), (screeninfo.get_monitors()[0].width / 2 + 100, screeninfo.get_monitors()[0].height / 2 + 50 - 150), game_start3, True), button.Button(sprite.Sprite(screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50, "тесты 4.png", display), (screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50), (screeninfo.get_monitors()[0].width / 2 + 100, screeninfo.get_monitors()[0].height / 2 + 50), game_start4, True), button.Button(sprite.Sprite(screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50 + 150, "тесты 5.png", display), (screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50 + 150), (screeninfo.get_monitors()[0].width / 2 + 100, screeninfo.get_monitors()[0].height / 2 + 50 + 150), game_start5, True), button.Button(sprite.Sprite(screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50 + 300, "обучение.png", display), (screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50 + 300), (screeninfo.get_monitors()[0].width / 2 + 100, screeninfo.get_monitors()[0].height / 2 + 50 + 300), start_edu, True)], [], (34, 177, 76), scale_factor)
+
 pygame.display.set_caption("Logic Test")
 pygame.display.set_icon(pygame.image.load('icon.png'))
 
-name_enter_scene1 = name_enter_scene.NameEnterScene(save_to, font, scale_factor)
+name_enter_scene1 = name_enter_scene.NameEnterScene(save_to, font, scale_factor, display)
+
+for button in start_scene.buttons:
+    button.link_to("center_x")
 
 fullscreen = False
 

@@ -23,7 +23,7 @@ def open_level(level_path, func, font):
     level = [f'{old_dir}/level/{level_data["image"]}', level_data["table_top"], 2 ** level_data["num_inputs"], level_data["num_inputs"] + len(level_data["operations"]), func, answers_create.create_answers(level_data["num_inputs"], level_data["operations"]), level_data["level_time"], font]
     return level
 
-def open_test(test_path, func, go_to_main, font):
+def open_test(test_path, func, go_to_main, font, display):
     old_dir = os.getcwd()
     if getattr(sys, 'frozen', False):
         old_dir = pathlib.Path(__file__).parent
@@ -43,5 +43,6 @@ def open_test(test_path, func, go_to_main, font):
         test_name = test_rel_path
     else:
         test_name = test_rel_path[:idx]
-    test1 = test.Test(levels, go_to_main, test_data["test_time"], test_name, min(screeninfo.get_monitors()[0].width / 1920, screeninfo.get_monitors()[0].height / 1200))
+    scale_factor = min(screeninfo.get_monitors()[0].width / 1920, screeninfo.get_monitors()[0].height / 1200)
+    test1 = test.Test(levels, go_to_main, test_data["test_time"], test_name, scale_factor, display)
     return test1

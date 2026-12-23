@@ -16,11 +16,11 @@ class Table:
 
     slots = ()
 
-    def __init__(self, x, y, table_top1, rows, cols, answers, font):
-        self.table_top = table_top.TableTop(x, y, math.floor(math.log2(rows)), cols, table_top1, font)
+    def __init__(self, x, y, table_top1, rows, cols, answers, font, display):
+        self.table_top = table_top.TableTop(x, y, math.floor(math.log2(rows)), cols, table_top1, font, display)
         self.x = x
         self.y = y
-        self.matrix = [[text_field.TextField(x + i * 52, y + j * 52 + 52) for i in range(cols)] for j in range(rows)]
+        self.matrix = [[text_field.TextField(x + i * 52, y + j * 52 + 52, display) for i in range(cols)] for j in range(rows)]
         if math.floor(math.log2(rows)) == 2:
             now = 0
             for i in [False, True]:

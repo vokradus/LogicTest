@@ -12,11 +12,11 @@ class NameEnterScene:
     func = None
     scale_factor = 1
 
-    def __init__(self, save_to, font, scale_factor):
+    def __init__(self, save_to, font, scale_factor, display):
         self.save_to = save_to
         self.font = font
-        self.scene = scene.Scene([sprite.Sprite(0, 0, "Введите имя.png")], [button.Button(sprite.Sprite(screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2, "Далее.png"), (screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2), (screeninfo.get_monitors()[0].width / 2 + 100, screeninfo.get_monitors()[0].height / 2 + 100), self.save, True)], [], (34, 177, 76), scale_factor)
-        self.text_enter_field = text_enter_field.TextEnterField(screeninfo.get_monitors()[0].width / 2 - 250, screeninfo.get_monitors()[0].height / 2 + 250, font)
+        self.scene = scene.Scene([sprite.Sprite(0, 0, "Введите имя.png", display)], [button.Button(sprite.Sprite(screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2, "Далее.png", display), (screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2), (screeninfo.get_monitors()[0].width / 2 + 100, screeninfo.get_monitors()[0].height / 2 + 100), self.save, True)], [], (34, 177, 76), scale_factor)
+        self.text_enter_field = text_enter_field.TextEnterField(screeninfo.get_monitors()[0].width / 2 - 250, screeninfo.get_monitors()[0].height / 2 + 250, font, display)
         self.scale(scale_factor)
 
     def save(self):
