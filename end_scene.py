@@ -39,8 +39,8 @@ class EndScene:
     def scale(self, scale_factor):
         if self.scene.scale_factor != scale_factor:
             self.scene.scale(scale_factor)
-        pygame.transform.scale_by(self.text, scale_factor / self.scale_factor)
-        pygame.transform.scale_by(self.text2, scale_factor / self.scale_factor)
+        self.text = pygame.transform.scale(self.text, (self.text.get_width() * scale_factor / self.scale_factor, self.text.get_height() * scale_factor / self.scale_factor))
+        self.text2 = pygame.transform.scale(self.text2, (self.text2.get_width() * scale_factor / self.scale_factor, self.text2.get_height() * scale_factor / self.scale_factor))
         self.scale_factor = scale_factor
 
 

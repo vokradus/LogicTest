@@ -1,0 +1,4 @@
+pygame
+screeninfo
+pyzipper
+pillow

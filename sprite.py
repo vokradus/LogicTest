@@ -29,7 +29,7 @@ class Sprite:
         display.blit(self.img, (self.x, self.y))
 
     def scale(self, scale_factor):
-        self.img = pygame.transform.scale_by(self.img, scale_factor / self.scale_factor)
+        self.img = pygame.transform.scale(self.img, (self.img.get_width() * scale_factor / self.scale_factor, self.img.get_height() * scale_factor / self.scale_factor))
         self.scale_factor = scale_factor
 
     def link_to(self, link_type):

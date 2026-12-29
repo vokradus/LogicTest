@@ -51,12 +51,12 @@ class TextEnterField:
                     self.text = self.text[:-1]
         if self.text != self.prev_text:
             self.text_img = self.font.render(self.text, True, (0, 0, 0))
-            pygame.transform.scale_by(self.text_img, self.scale_factor)
+            self.text_img = pygame.transform.scale(self.text_img, (self.text_img.get_width() * self.scale_factor, self.text_img.get_height() * self.scale_factor))
         if self.text != "":
             display.blit(self.text_img, (self.x + 50, self.y + 35))
 
     def scale(self, scale_factor):
         self.field.scale(scale_factor / self.scale_factor)
-        pygame.transform.scale_by(self.text_img, scale_factor / self.scale_factor)
+        self.text_img = pygame.transform.scale(self.text_img, (self.text_img.get_width() * scale_factor / self.scale_factor, self.text_img.get_height() * scale_factor / self.scale_factor))
         self.scale_factor = scale_factor
 

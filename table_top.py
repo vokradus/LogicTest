@@ -43,5 +43,5 @@ class TableTop:
             col.x = self.x + i * 52 * scale_factor
             col.y = self.y
             i += 1
-        pygame.transform.scale_by(self.func_sprite, scale_factor / self.scale_factor)
+        self.func_sprite = pygame.transform.scale(self.func_sprite, (self.func_sprite.get_width() * scale_factor / self.scale_factor, self.func_sprite.get_height() * scale_factor / self.scale_factor))
         self.scale_factor = scale_factor

@@ -147,13 +147,14 @@ edu1 = edu.Edu(["tip1.png", "tip2.png", "tip3.png"], end_edu, scale_factor, disp
 
 test1 = file_opener.open_test("test1.tst", func, game_over, font, display)
 
-start_scene = scene.Scene([Sprite(0, 0, "главный экран.png", display)], [button.Button(sprite.Sprite(screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50 - 150, "тесты 3.png", display), (screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50 - 150), (screeninfo.get_monitors()[0].width / 2 + 100, screeninfo.get_monitors()[0].height / 2 + 50 - 150), game_start3, True), button.Button(sprite.Sprite(screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50, "тесты 4.png", display), (screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50), (screeninfo.get_monitors()[0].width / 2 + 100, screeninfo.get_monitors()[0].height / 2 + 50), game_start4, True), button.Button(sprite.Sprite(screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50 + 150, "тесты 5.png", display), (screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50 + 150), (screeninfo.get_monitors()[0].width / 2 + 100, screeninfo.get_monitors()[0].height / 2 + 50 + 150), game_start5, True), button.Button(sprite.Sprite(screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50 + 300, "обучение.png", display), (screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50 + 300), (screeninfo.get_monitors()[0].width / 2 + 100, screeninfo.get_monitors()[0].height / 2 + 50 + 300), start_edu, True)], [], (34, 177, 76), scale_factor)
+start_scene = scene.Scene([Sprite(0, 200, "главный экран.png", display)], [button.Button(sprite.Sprite(screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50 - 150, "тесты 3.png", display), (screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50 - 150), (screeninfo.get_monitors()[0].width / 2 + 100, screeninfo.get_monitors()[0].height / 2 + 50 - 150), game_start3, True), button.Button(sprite.Sprite(screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50, "тесты 4.png", display), (screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50), (screeninfo.get_monitors()[0].width / 2 + 100, screeninfo.get_monitors()[0].height / 2 + 50), game_start4, True), button.Button(sprite.Sprite(screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50 + 150, "тесты 5.png", display), (screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50 + 150), (screeninfo.get_monitors()[0].width / 2 + 100, screeninfo.get_monitors()[0].height / 2 + 50 + 150), game_start5, True), button.Button(sprite.Sprite(screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50 + 300, "обучение.png", display), (screeninfo.get_monitors()[0].width / 2 - 100, screeninfo.get_monitors()[0].height / 2 - 50 + 300), (screeninfo.get_monitors()[0].width / 2 + 100, screeninfo.get_monitors()[0].height / 2 + 50 + 300), start_edu, True)], [], (34, 177, 76), scale_factor)
 
 pygame.display.set_caption("Logic Test")
 pygame.display.set_icon(pygame.image.load('icon.png'))
 
 name_enter_scene1 = name_enter_scene.NameEnterScene(save_to, font, scale_factor, display)
 
+start_scene.sprites[0].link_to("center_x")
 for button in start_scene.buttons:
     button.link_to("center_x")
 
@@ -162,7 +163,7 @@ fullscreen = False
 clock = pygame.time.Clock()
 
 reset_time = 5 * 30
-
+upload_time = 180 * 30
 if not os.path.exists(f'{cwd}/results'):
     os.makedirs(f'{cwd}/results')
 
@@ -201,6 +202,10 @@ while True:
         start_scene.draw(display)
     pygame.display.update()
     reset_time -= 1
+    upload_time -= 1
     if reset_time <= 0:
         gc.collect()
         reset_time = 5 * 30
+    if upload_time <= 0:
+        net_client1.upload_all(cwd)
+        upload_time = 180 * 30
