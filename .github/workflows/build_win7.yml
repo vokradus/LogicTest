@@ -1,4 +1,4 @@
-name: Build for Windows 7 (32-bit)
+name: Build for Windows 7 (64-bit)
 
 on:
   push:
@@ -17,7 +17,7 @@ jobs:
         uses: actions/setup-python@v4
         with:
           python-version: '3.6.8'
-          architecture: 'x86'
+          architecture: 'x64'
 
       - name: Установка совместимых зависимостей
         run: |
@@ -32,5 +32,5 @@ jobs:
       - name: Загрузка готового файла в артефакты сборки
         uses: actions/upload-artifact@v4
         with:
-          name: LogicTest-win7-x86
+          name: LogicTest-win7-x64
           path: dist/
