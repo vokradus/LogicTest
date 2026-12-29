@@ -36,7 +36,7 @@ class NetClient:
                         "task_id": task_id
                     })
                     file = Path(local_filepath)
-                    file.unlink(missing_ok=True)
+                    file.unlink()
 
         except Exception as e:
             print(f"❌ Ошибка отправки: {e}")
@@ -55,7 +55,10 @@ class NetClient:
             with urllib.request.urlopen(req, timeout=10) as response:
                 with open(save_as_path, 'wb') as f:
                     # Читаем чанками, чтобы не забивать память и не тормозить GIL
-                    while chunk := response.read(64 * 1024):
+                    while True:
+                        chunk = response.read(64 * 1024)
+                        if not chunk:
+                            break
                         f.write(chunk)
 
             self.event_queue.put({
